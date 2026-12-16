@@ -1,0 +1,637 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     1293 LCs used as LUT4 only
+Info:       98 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:      225 LCs used as DFF only
+Info: Packing carries..
+Info:       98 LCs used as CARRY only
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 323)
+Info: promoting reset$SB_IO_IN [reset] (fanout 98)
+Info: promoting $abc$19198$auto$rtlil.cc:1969:NotGate$18748 [reset] (fanout 32)
+Info: promoting $abc$19198$auto$rtlil.cc:1969:NotGate$18702 [reset] (fanout 32)
+Info: promoting $abc$19198$auto$rtlil.cc:1969:NotGate$18814 [reset] (fanout 32)
+Info: promoting $abc$19198$auto$dff2dffe.cc:158:make_patterns_logic$14140 [cen] (fanout 32)
+Info: promoting $abc$19198$auto$dff2dffe.cc:158:make_patterns_logic$14428 [cen] (fanout 32)
+Info: promoting $abc$19198$auto$dff2dffe.cc:158:make_patterns_logic$14716 [cen] (fanout 32)
+Info: Constraining chains...
+Info:       17 LCs used to legalise carry chains.
+Info: Checksum: 0xc213a149
+
+Info: Annotating ports with timing budgets for target frequency 10.00 MHz
+Info: Checksum: 0xa826e79f
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:  1733/ 7680    22%
+Info: 	        ICESTORM_RAM:     0/   32     0%
+Info: 	               SB_IO:   197/  256    76%
+Info: 	               SB_GB:     8/    8   100%
+Info: 	        ICESTORM_PLL:     0/    2     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 1426 cells, random placement wirelen = 49891.
+Info:     at initial placer iter 0, wirelen = 5988
+Info:     at initial placer iter 1, wirelen = 5509
+Info:     at initial placer iter 2, wirelen = 5289
+Info:     at initial placer iter 3, wirelen = 5214
+Info: Running main analytical placer.
+Info:     at iteration #1, type ALL: wirelen solved = 5213, spread = 14044, legal = 14638; time = 0.04s
+Info:     at iteration #2, type ALL: wirelen solved = 5460, spread = 12958, legal = 13694; time = 2.00s
+Info:     at iteration #3, type ALL: wirelen solved = 5548, spread = 12754, legal = 13394; time = 0.04s
+Info:     at iteration #4, type ALL: wirelen solved = 5935, spread = 12274, legal = 12978; time = 0.04s
+Info:     at iteration #5, type ALL: wirelen solved = 6155, spread = 13287, legal = 13831; time = 0.10s
+Info:     at iteration #6, type ALL: wirelen solved = 6295, spread = 12939, legal = 13398; time = 0.06s
+Info:     at iteration #7, type ALL: wirelen solved = 6557, spread = 11732, legal = 12374; time = 0.05s
+Info:     at iteration #8, type ALL: wirelen solved = 6708, spread = 11549, legal = 12298; time = 0.04s
+Info:     at iteration #9, type ALL: wirelen solved = 6840, spread = 11474, legal = 12244; time = 0.74s
+Info:     at iteration #10, type ALL: wirelen solved = 7031, spread = 10911, legal = 12093; time = 0.04s
+Info:     at iteration #11, type ALL: wirelen solved = 7245, spread = 11148, legal = 11855; time = 0.03s
+Info:     at iteration #12, type ALL: wirelen solved = 7472, spread = 10885, legal = 11543; time = 0.03s
+Info:     at iteration #13, type ALL: wirelen solved = 7511, spread = 10789, legal = 11840; time = 0.03s
+Info:     at iteration #14, type ALL: wirelen solved = 7542, spread = 10800, legal = 11599; time = 0.03s
+Info:     at iteration #15, type ALL: wirelen solved = 7815, spread = 10443, legal = 11469; time = 0.03s
+Info:     at iteration #16, type ALL: wirelen solved = 7806, spread = 10252, legal = 11380; time = 0.03s
+Info:     at iteration #17, type ALL: wirelen solved = 7984, spread = 10533, legal = 11441; time = 0.03s
+Info:     at iteration #18, type ALL: wirelen solved = 8016, spread = 10234, legal = 11581; time = 0.18s
+Info:     at iteration #19, type ALL: wirelen solved = 8141, spread = 10642, legal = 11434; time = 0.03s
+Info:     at iteration #20, type ALL: wirelen solved = 8310, spread = 10626, legal = 11484; time = 0.04s
+Info:     at iteration #21, type ALL: wirelen solved = 8440, spread = 10303, legal = 11513; time = 0.05s
+Info: HeAP Placer Time: 4.06s
+Info:   of which solving equations: 0.53s
+Info:   of which spreading cells: 0.07s
+Info:   of which strict legalisation: 3.08s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 861, wirelen = 11380
+Info:   at iteration #5: temp = 0.000000, timing cost = 808, wirelen = 9993
+Info:   at iteration #10: temp = 0.000000, timing cost = 789, wirelen = 9566
+Info:   at iteration #15: temp = 0.000000, timing cost = 733, wirelen = 9273
+Info:   at iteration #20: temp = 0.000000, timing cost = 751, wirelen = 9180
+Info:   at iteration #21: temp = 0.000000, timing cost = 749, wirelen = 9181 
+Info: SA placement time 2.44s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 38.95 MHz (PASS at 10.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 15.31 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 19.44 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 5 endpoint(s)
+Info:          + represents [1,5) endpoint(s)
+Info: [ 74327,  75558) |*****+
+Info: [ 75558,  76789) |******************+
+Info: [ 76789,  78020) |****************+
+Info: [ 78020,  79251) |****************+
+Info: [ 79251,  80482) |***+
+Info: [ 80482,  81713) |*+
+Info: [ 81713,  82944) |**********+
+Info: [ 82944,  84175) |***********************************************+
+Info: [ 84175,  85406) |***************************************+
+Info: [ 85406,  86637) |*********+
+Info: [ 86637,  87868) |+
+Info: [ 87868,  89099) |*****+
+Info: [ 89099,  90330) |**********************+
+Info: [ 90330,  91561) |************************************************************ 
+Info: [ 91561,  92792) |*******************************+
+Info: [ 92792,  94023) |***********************+
+Info: [ 94023,  95254) |********+
+Info: [ 95254,  96485) |******************************** 
+Info: [ 96485,  97716) |************+
+Info: [ 97716,  98947) |***************+
+Info: Checksum: 0x26b00111
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 5963 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       30        914 |   30   914 |      5011|       0.56       0.56|
+Info:       2000 |      142       1585 |  112   671 |      4142|       0.07       0.63|
+Info:       3000 |      217       2510 |   75   925 |      3246|       0.37       0.99|
+Info:       4000 |      377       3350 |  160   840 |      2441|       0.40       1.40|
+Info:       5000 |      629       4098 |  252   748 |      1776|       0.56       1.95|
+Info:       6000 |      950       4777 |  321   679 |      1264|       0.43       2.39|
+Info:       7000 |     1281       5446 |  331   669 |       765|       0.44       2.83|
+Info:       8000 |     1735       5992 |  454   546 |       433|       0.44       3.27|
+Info:       8489 |     1781       6436 |   46   444 |         0|       0.24       3.51|
+Info: Routing complete.
+Info: Router1 time 3.51s
+Info: Checksum: 0xeb91e6f7
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source $auto$simplemap.cc:420:simplemap_dff$10511_DFFLC.O
+Info:  0.6  1.1    Net ir[24] budget 0.000000 ns (1,9) -> (2,10)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19223_LC.I0
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:6
+Info:  0.4  1.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19223_LC.O
+Info:  0.6  2.2    Net $abc$19198$auto$simplemap.cc:127:simplemap_reduce$7977[0]_new_inv_ budget 0.000000 ns (2,10) -> (3,9)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19222_LC.I0
+Info:  0.4  2.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19222_LC.O
+Info:  0.6  3.2    Net $abc$19198$auto$simplemap.cc:127:simplemap_reduce$11213[9]_new_inv_ budget 0.000000 ns (3,9) -> (4,9)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19263_LC.I2
+Info:  0.4  3.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19263_LC.O
+Info:  1.6  5.2    Net $abc$19198$rf.ra[0]_new_inv_ budget 0.000000 ns (4,9) -> (1,4)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19289_LC.I2
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:16
+Info:                  rtl/register_file.v:1
+Info:  0.4  5.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19289_LC.O
+Info:  0.6  6.2    Net $abc$19198$new_n971_ budget 0.000000 ns (1,4) -> (1,4)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20098_LC.I1
+Info:  0.4  6.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20098_LC.O
+Info:  0.6  7.2    Net $abc$19198$new_n2206_ budget 0.000000 ns (1,4) -> (2,4)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20099_LC.I1
+Info:  0.4  7.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20099_LC.O
+Info:  2.0  9.5    Net a[3] budget 0.000000 ns (2,4) -> (11,3)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19969_LC.I0
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:2
+Info:  0.4 10.0  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19969_LC.O
+Info:  0.6 10.6    Net $abc$19198$auto$alumacc.cc:474:replace_alu$7242.BB[1] budget 0.000000 ns (11,3) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[1].carry$CARRY.I2
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:42
+Info:  0.2 10.8  Source $auto$alumacc.cc:474:replace_alu$7242.slice[1].carry$CARRY.COUT
+Info:  0.0 10.8    Net $auto$alumacc.cc:474:replace_alu$7242.C[2] budget 0.000000 ns (10,2) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[2].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 10.9  Source $auto$alumacc.cc:474:replace_alu$7242.slice[2].carry$CARRY.COUT
+Info:  0.0 10.9    Net $auto$alumacc.cc:474:replace_alu$7242.C[3] budget 0.000000 ns (10,2) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[3].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 11.1  Source $auto$alumacc.cc:474:replace_alu$7242.slice[3].carry$CARRY.COUT
+Info:  0.0 11.1    Net $auto$alumacc.cc:474:replace_alu$7242.C[4] budget 0.000000 ns (10,2) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[4].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 11.2  Source $auto$alumacc.cc:474:replace_alu$7242.slice[4].carry$CARRY.COUT
+Info:  0.0 11.2    Net $auto$alumacc.cc:474:replace_alu$7242.C[5] budget 0.000000 ns (10,2) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[5].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 11.3  Source $auto$alumacc.cc:474:replace_alu$7242.slice[5].carry$CARRY.COUT
+Info:  0.0 11.3    Net $auto$alumacc.cc:474:replace_alu$7242.C[6] budget 0.000000 ns (10,2) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[6].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 11.4  Source $auto$alumacc.cc:474:replace_alu$7242.slice[6].carry$CARRY.COUT
+Info:  0.0 11.4    Net $auto$alumacc.cc:474:replace_alu$7242.C[7] budget 0.000000 ns (10,2) -> (10,2)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[7].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 11.6  Source $auto$alumacc.cc:474:replace_alu$7242.slice[7].carry$CARRY.COUT
+Info:  0.2 11.8    Net $auto$alumacc.cc:474:replace_alu$7242.C[8] budget 0.190000 ns (10,2) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[8].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 11.9  Source $auto$alumacc.cc:474:replace_alu$7242.slice[8].carry$CARRY.COUT
+Info:  0.0 11.9    Net $auto$alumacc.cc:474:replace_alu$7242.C[9] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[9].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.0  Source $auto$alumacc.cc:474:replace_alu$7242.slice[9].carry$CARRY.COUT
+Info:  0.0 12.0    Net $auto$alumacc.cc:474:replace_alu$7242.C[10] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[10].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.1  Source $auto$alumacc.cc:474:replace_alu$7242.slice[10].carry$CARRY.COUT
+Info:  0.0 12.1    Net $auto$alumacc.cc:474:replace_alu$7242.C[11] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[11].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.3  Source $auto$alumacc.cc:474:replace_alu$7242.slice[11].carry$CARRY.COUT
+Info:  0.0 12.3    Net $auto$alumacc.cc:474:replace_alu$7242.C[12] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[12].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.4  Source $auto$alumacc.cc:474:replace_alu$7242.slice[12].carry$CARRY.COUT
+Info:  0.0 12.4    Net $auto$alumacc.cc:474:replace_alu$7242.C[13] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[13].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.5  Source $auto$alumacc.cc:474:replace_alu$7242.slice[13].carry$CARRY.COUT
+Info:  0.0 12.5    Net $auto$alumacc.cc:474:replace_alu$7242.C[14] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[14].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.6  Source $auto$alumacc.cc:474:replace_alu$7242.slice[14].carry$CARRY.COUT
+Info:  0.0 12.6    Net $auto$alumacc.cc:474:replace_alu$7242.C[15] budget 0.000000 ns (10,3) -> (10,3)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[15].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.8  Source $auto$alumacc.cc:474:replace_alu$7242.slice[15].carry$CARRY.COUT
+Info:  0.2 13.0    Net $auto$alumacc.cc:474:replace_alu$7242.C[16] budget 0.190000 ns (10,3) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[16].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.1  Source $auto$alumacc.cc:474:replace_alu$7242.slice[16].carry$CARRY.COUT
+Info:  0.0 13.1    Net $auto$alumacc.cc:474:replace_alu$7242.C[17] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[17].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.2  Source $auto$alumacc.cc:474:replace_alu$7242.slice[17].carry$CARRY.COUT
+Info:  0.0 13.2    Net $auto$alumacc.cc:474:replace_alu$7242.C[18] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[18].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.3  Source $auto$alumacc.cc:474:replace_alu$7242.slice[18].carry$CARRY.COUT
+Info:  0.0 13.3    Net $auto$alumacc.cc:474:replace_alu$7242.C[19] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[19].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.5  Source $auto$alumacc.cc:474:replace_alu$7242.slice[19].carry$CARRY.COUT
+Info:  0.0 13.5    Net $auto$alumacc.cc:474:replace_alu$7242.C[20] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[20].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.6  Source $auto$alumacc.cc:474:replace_alu$7242.slice[20].carry$CARRY.COUT
+Info:  0.0 13.6    Net $auto$alumacc.cc:474:replace_alu$7242.C[21] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[21].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.7  Source $auto$alumacc.cc:474:replace_alu$7242.slice[21].carry$CARRY.COUT
+Info:  0.0 13.7    Net $auto$alumacc.cc:474:replace_alu$7242.C[22] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[22].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.8  Source $auto$alumacc.cc:474:replace_alu$7242.slice[22].carry$CARRY.COUT
+Info:  0.0 13.8    Net $auto$alumacc.cc:474:replace_alu$7242.C[23] budget 0.000000 ns (10,4) -> (10,4)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[23].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.0  Source $auto$alumacc.cc:474:replace_alu$7242.slice[23].carry$CARRY.COUT
+Info:  0.2 14.2    Net $auto$alumacc.cc:474:replace_alu$7242.C[24] budget 0.190000 ns (10,4) -> (10,5)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[24].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.3  Source $auto$alumacc.cc:474:replace_alu$7242.slice[24].carry$CARRY.COUT
+Info:  0.0 14.3    Net $auto$alumacc.cc:474:replace_alu$7242.C[25] budget 0.000000 ns (10,5) -> (10,5)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[25].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.4  Source $auto$alumacc.cc:474:replace_alu$7242.slice[25].carry$CARRY.COUT
+Info:  0.0 14.4    Net $auto$alumacc.cc:474:replace_alu$7242.C[26] budget 0.000000 ns (10,5) -> (10,5)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[26].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.5  Source $auto$alumacc.cc:474:replace_alu$7242.slice[26].carry$CARRY.COUT
+Info:  0.0 14.5    Net $auto$alumacc.cc:474:replace_alu$7242.C[27] budget 0.000000 ns (10,5) -> (10,5)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[27].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.7  Source $auto$alumacc.cc:474:replace_alu$7242.slice[27].carry$CARRY.COUT
+Info:  0.0 14.7    Net $auto$alumacc.cc:474:replace_alu$7242.C[28] budget 0.000000 ns (10,5) -> (10,5)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[28].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.8  Source $auto$alumacc.cc:474:replace_alu$7242.slice[28].carry$CARRY.COUT
+Info:  0.0 14.8    Net $auto$alumacc.cc:474:replace_alu$7242.C[29] budget 0.000000 ns (10,5) -> (10,5)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7242.slice[29].carry$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:19
+Info:                  rtl/speed_accel.v:3
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.9  Source $auto$alumacc.cc:474:replace_alu$7242.slice[29].carry$CARRY.COUT
+Info:  0.3 15.2    Net $nextpnr_ICESTORM_LC_12$I3 budget 0.260000 ns (10,5) -> (10,5)
+Info:                Sink $nextpnr_ICESTORM_LC_12.I3
+Info:  0.3 15.5  Source $nextpnr_ICESTORM_LC_12.O
+Info:  1.3 16.8    Net $abc$19198$auto$alumacc.cc:491:replace_alu$7244[29] budget 37.535999 ns (10,5) -> (9,11)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19353_LC.I1
+Info:  0.4 17.2  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19353_LC.O
+Info:  0.6 17.8    Net $abc$19198$new_n1137_ budget 12.512000 ns (9,11) -> (9,11)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19691_LC.I2
+Info:  0.4 18.2  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19691_LC.O
+Info:  0.6 18.8    Net $abc$19198$new_n1678_ budget 5.560000 ns (9,11) -> (9,11)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19689_LC.I1
+Info:  0.4 19.2  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19689_LC.O
+Info:  1.3 20.5    Net $abc$19198$new_n1676_ budget 5.560000 ns (9,11) -> (9,15)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19688_LC.I3
+Info:  0.3 20.8  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19688_LC.O
+Info:  0.6 21.4    Net $abc$19198$new_n1675_ budget 5.560000 ns (9,15) -> (9,15)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19687_LC.I3
+Info:  0.3 21.7  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19687_LC.O
+Info:  0.6 22.3    Net $abc$19198$new_n1674_ budget 5.560000 ns (9,15) -> (9,15)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20284_LC.I3
+Info:  0.3 22.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20284_LC.O
+Info:  0.6 23.2    Net $abc$19198$new_n2396_ budget 5.560000 ns (9,15) -> (9,15)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20286_LC.I2
+Info:  0.4 23.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20286_LC.O
+Info:  0.6 24.2    Net $abc$19198$new_n2398_ budget 5.560000 ns (9,15) -> (10,16)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19697_LC.I1
+Info:  0.4 24.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19697_LC.O
+Info:  0.6 25.2    Net $abc$19198$auto$rtlil.cc:1906:Mux$7345[19] budget 5.560000 ns (10,16) -> (9,17)
+Info:                Sink $auto$simplemap.cc:420:simplemap_dff$10056_DFFLC.I0
+Info:  0.5 25.6  Setup $auto$simplemap.cc:420:simplemap_dff$10056_DFFLC.I0
+Info: 10.9 ns logic, 14.8 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.0  0.0  Source reset$sb_io.D_IN_0
+Info:  3.6  3.6    Net reset$SB_IO_IN budget 19.612000 ns (33,17) -> (1,9)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19201_LC.I2
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:16
+Info:                  rtl/register_file.v:1
+Info:  0.4  3.9  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19201_LC.O
+Info:  1.3  5.3    Net $abc$19198$auto$rtlil.cc:1969:NotGate$18702 budget 7.813000 ns (1,9) -> (2,16)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19200_LC.I0
+Info:  0.4  5.7  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19200_LC.O
+Info:  1.6  7.3    Net $abc$19198$auto$rtlil.cc:1874:Eq$7469_new_ budget 7.813000 ns (2,16) -> (10,17)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19199_LC.I1
+Info:  0.4  7.7  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19199_LC.O
+Info:  2.4 10.2    Net $abc$19198$auto$rtlil.cc:1969:NotGate$18748 budget 7.813000 ns (10,17) -> (16,33)
+Info:                Sink $gbuf_$abc$19198$auto$rtlil.cc:1969:NotGate$18748_$glb_sr.USER_SIGNAL_TO_GLOBAL_BUFFER
+Info:  0.6 10.8  Source $gbuf_$abc$19198$auto$rtlil.cc:1969:NotGate$18748_$glb_sr.GLOBAL_BUFFER_OUTPUT
+Info:  0.5 11.2    Net $abc$19198$auto$rtlil.cc:1969:NotGate$18748_$glb_sr budget 7.813000 ns (16,33) -> (14,8)
+Info:                Sink $auto$simplemap.cc:420:simplemap_dff$10253_DFFLC.SR
+Info:  0.1 11.3  Setup $auto$simplemap.cc:420:simplemap_dff$10253_DFFLC.SR
+Info: 1.9 ns logic, 9.4 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source $auto$simplemap.cc:420:simplemap_dff$10511_DFFLC.O
+Info:  0.6  1.1    Net ir[24] budget 0.000000 ns (1,9) -> (2,10)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19223_LC.I0
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:6
+Info:  0.4  1.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19223_LC.O
+Info:  0.6  2.2    Net $abc$19198$auto$simplemap.cc:127:simplemap_reduce$7977[0]_new_inv_ budget 0.000000 ns (2,10) -> (3,9)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19222_LC.I0
+Info:  0.4  2.6  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19222_LC.O
+Info:  1.3  3.9    Net $abc$19198$auto$simplemap.cc:127:simplemap_reduce$11213[9]_new_inv_ budget 0.000000 ns (3,9) -> (6,7)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19344_LC.I2
+Info:  0.4  4.3  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19344_LC.O
+Info:  1.6  5.9    Net $abc$19198$rf.rb[0]_new_inv_ budget 0.000000 ns (6,7) -> (5,3)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20177_LC.I3
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:16
+Info:                  rtl/register_file.v:1
+Info:  0.3  6.2  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20177_LC.O
+Info:  0.6  6.8    Net $abc$19198$new_n2287_ budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20178_LC.I3
+Info:  0.3  7.1  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20178_LC.O
+Info:  0.9  8.0    Net $abc$19198$new_n2288_ budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$20179_LC.I1
+Info:  0.4  8.4  Source $abc$19198$auto$blifparse.cc:492:parse_blif$20179_LC.O
+Info:  2.0 10.3    Net b[2] budget 10.234000 ns (5,3) -> (11,8)
+Info:                Sink $abc$19198$auto$blifparse.cc:492:parse_blif$19927_LC.I0
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:16
+Info:                  rtl/register_file.v:2
+Info:  0.4 10.8  Source $abc$19198$auto$blifparse.cc:492:parse_blif$19927_LC.O
+Info:  1.2 12.0    Net $abc$19198$auto$alumacc.cc:474:replace_alu$7304.AA[2] budget 10.234000 ns (11,8) -> (15,8)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[2].adder_LC.I1
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:41
+Info:  0.3 12.3  Source $auto$alumacc.cc:474:replace_alu$7304.slice[2].adder_LC.COUT
+Info:  0.0 12.3    Net $auto$alumacc.cc:474:replace_alu$7304.C[3] budget 0.000000 ns (15,8) -> (15,8)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[3].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.4  Source $auto$alumacc.cc:474:replace_alu$7304.slice[3].adder_LC.COUT
+Info:  0.0 12.4    Net $auto$alumacc.cc:474:replace_alu$7304.C[4] budget 0.000000 ns (15,8) -> (15,8)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[4].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.5  Source $auto$alumacc.cc:474:replace_alu$7304.slice[4].adder_LC.COUT
+Info:  0.0 12.5    Net $auto$alumacc.cc:474:replace_alu$7304.C[5] budget 0.000000 ns (15,8) -> (15,8)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[5].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.6  Source $auto$alumacc.cc:474:replace_alu$7304.slice[5].adder_LC.COUT
+Info:  0.0 12.6    Net $auto$alumacc.cc:474:replace_alu$7304.C[6] budget 0.000000 ns (15,8) -> (15,8)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[6].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.8  Source $auto$alumacc.cc:474:replace_alu$7304.slice[6].adder_LC.COUT
+Info:  0.0 12.8    Net $auto$alumacc.cc:474:replace_alu$7304.C[7] budget 0.000000 ns (15,8) -> (15,8)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[7].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 12.9  Source $auto$alumacc.cc:474:replace_alu$7304.slice[7].adder_LC.COUT
+Info:  0.2 13.1    Net $auto$alumacc.cc:474:replace_alu$7304.C[8] budget 0.190000 ns (15,8) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[8].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.2  Source $auto$alumacc.cc:474:replace_alu$7304.slice[8].adder_LC.COUT
+Info:  0.0 13.2    Net $auto$alumacc.cc:474:replace_alu$7304.C[9] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[9].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.3  Source $auto$alumacc.cc:474:replace_alu$7304.slice[9].adder_LC.COUT
+Info:  0.0 13.3    Net $auto$alumacc.cc:474:replace_alu$7304.C[10] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[10].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.5  Source $auto$alumacc.cc:474:replace_alu$7304.slice[10].adder_LC.COUT
+Info:  0.0 13.5    Net $auto$alumacc.cc:474:replace_alu$7304.C[11] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[11].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.6  Source $auto$alumacc.cc:474:replace_alu$7304.slice[11].adder_LC.COUT
+Info:  0.0 13.6    Net $auto$alumacc.cc:474:replace_alu$7304.C[12] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[12].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.7  Source $auto$alumacc.cc:474:replace_alu$7304.slice[12].adder_LC.COUT
+Info:  0.0 13.7    Net $auto$alumacc.cc:474:replace_alu$7304.C[13] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[13].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 13.8  Source $auto$alumacc.cc:474:replace_alu$7304.slice[13].adder_LC.COUT
+Info:  0.0 13.8    Net $auto$alumacc.cc:474:replace_alu$7304.C[14] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[14].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.0  Source $auto$alumacc.cc:474:replace_alu$7304.slice[14].adder_LC.COUT
+Info:  0.0 14.0    Net $auto$alumacc.cc:474:replace_alu$7304.C[15] budget 0.000000 ns (15,9) -> (15,9)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[15].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.1  Source $auto$alumacc.cc:474:replace_alu$7304.slice[15].adder_LC.COUT
+Info:  0.2 14.3    Net $auto$alumacc.cc:474:replace_alu$7304.C[16] budget 0.190000 ns (15,9) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[16].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.4  Source $auto$alumacc.cc:474:replace_alu$7304.slice[16].adder_LC.COUT
+Info:  0.0 14.4    Net $auto$alumacc.cc:474:replace_alu$7304.C[17] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[17].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.5  Source $auto$alumacc.cc:474:replace_alu$7304.slice[17].adder_LC.COUT
+Info:  0.0 14.5    Net $auto$alumacc.cc:474:replace_alu$7304.C[18] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[18].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.7  Source $auto$alumacc.cc:474:replace_alu$7304.slice[18].adder_LC.COUT
+Info:  0.0 14.7    Net $auto$alumacc.cc:474:replace_alu$7304.C[19] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[19].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.8  Source $auto$alumacc.cc:474:replace_alu$7304.slice[19].adder_LC.COUT
+Info:  0.0 14.8    Net $auto$alumacc.cc:474:replace_alu$7304.C[20] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[20].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 14.9  Source $auto$alumacc.cc:474:replace_alu$7304.slice[20].adder_LC.COUT
+Info:  0.0 14.9    Net $auto$alumacc.cc:474:replace_alu$7304.C[21] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[21].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 15.0  Source $auto$alumacc.cc:474:replace_alu$7304.slice[21].adder_LC.COUT
+Info:  0.0 15.0    Net $auto$alumacc.cc:474:replace_alu$7304.C[22] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[22].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 15.2  Source $auto$alumacc.cc:474:replace_alu$7304.slice[22].adder_LC.COUT
+Info:  0.0 15.2    Net $auto$alumacc.cc:474:replace_alu$7304.C[23] budget 0.000000 ns (15,10) -> (15,10)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[23].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 15.3  Source $auto$alumacc.cc:474:replace_alu$7304.slice[23].adder_LC.COUT
+Info:  0.2 15.5    Net $auto$alumacc.cc:474:replace_alu$7304.C[24] budget 0.190000 ns (15,10) -> (15,11)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[24].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 15.6  Source $auto$alumacc.cc:474:replace_alu$7304.slice[24].adder_LC.COUT
+Info:  0.0 15.6    Net $auto$alumacc.cc:474:replace_alu$7304.C[25] budget 0.000000 ns (15,11) -> (15,11)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[25].adder_LC.CIN
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.1 15.7  Source $auto$alumacc.cc:474:replace_alu$7304.slice[25].adder_LC.COUT
+Info:  0.3 16.0    Net $auto$alumacc.cc:474:replace_alu$7304.C[26] budget 0.260000 ns (15,11) -> (15,11)
+Info:                Sink $auto$alumacc.cc:474:replace_alu$7304.slice[26].adder_LC.I3
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:20
+Info:                  /mnt/d/rip-2026/coursework-vs-asoiu/tools/linux/root/usr/bin/../share/yosys/ice40/arith_map.v:43
+Info:  0.3 16.3  Source $auto$alumacc.cc:474:replace_alu$7304.slice[26].adder_LC.O
+Info:  3.6 19.9    Net address[26]$SB_IO_OUT budget 10.304000 ns (15,11) -> (29,33)
+Info:                Sink address[26]$sb_io.D_OUT_0
+Info:                Defined in:
+Info:                  rtl/cpu_core.v:2
+Info: 6.8 ns logic, 13.1 ns routing
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 39.00 MHz (PASS at 10.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 11.33 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 19.87 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 4 endpoint(s)
+Info:          + represents [1,4) endpoint(s)
+Info: [ 74359,  75589) |**********+
+Info: [ 75589,  76819) |**********************+
+Info: [ 76819,  78049) |***********+
+Info: [ 78049,  79279) |********+
+Info: [ 79279,  80509) |+
+Info: [ 80509,  81739) |********+
+Info: [ 81739,  82969) |************+
+Info: [ 82969,  84199) |**********************************************+
+Info: [ 84199,  85429) |************************************************+
+Info: [ 85429,  86659) |+
+Info: [ 86659,  87889) |+
+Info: [ 87889,  89119) |***************+
+Info: [ 89119,  90349) |******************+
+Info: [ 90349,  91579) |************************************************+
+Info: [ 91579,  92809) |************************************************************ 
+Info: [ 92809,  94039) |***********************+
+Info: [ 94039,  95269) |**********+
+Info: [ 95269,  96499) |*****************+
+Info: [ 96499,  97729) |**********+
+Info: [ 97729,  98959) |*************************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

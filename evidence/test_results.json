@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-17T00:42:47+0300",
+  "tests": [
+    {
+      "test": "assembler_reference_and_7_diagnostics",
+      "status": "passed"
+    },
+    {
+      "test": "search_120_cases",
+      "status": "passed",
+      "seconds": 1.285,
+      "log": "build/search_120_cases.log"
+    },
+    {
+      "test": "search_binary_input",
+      "status": "passed",
+      "seconds": 0.161,
+      "log": "build/search_binary_input.log"
+    },
+    {
+      "test": "isa_and_reset",
+      "status": "passed",
+      "seconds": 0.117,
+      "log": "build/isa_and_reset.log"
+    },
+    {
+      "test": "illegal_opcode",
+      "status": "passed",
+      "seconds": 0.16,
+      "log": "build/illegal_opcode.log"
+    },
+    {
+      "test": "speed_exhaustive",
+      "status": "passed",
+      "seconds": 0.563,
+      "log": "build/speed_exhaustive.log"
+    },
+    {
+      "test": "speed_sw",
+      "status": "passed",
+      "seconds": 0.138,
+      "log": "build/speed_sw.log"
+    },
+    {
+      "test": "speed_hw",
+      "status": "passed",
+      "seconds": 0.101,
+      "log": "build/speed_hw.log"
+    },
+    {
+      "test": "rgb_pwm",
+      "status": "passed",
+      "seconds": 0.112,
+      "log": "build/rgb_pwm.log"
+    },
+    {
+      "test": "runner_collision_restart",
+      "status": "passed",
+      "seconds": 3.921,
+      "log": "build/runner_collision_restart.log"
+    },
+    {
+      "test": "runner_jump_score",
+      "status": "passed",
+      "seconds": 4.563,
+      "log": "build/runner_jump_score.log"
+    },
+    {
+      "test": "mmio_event_priority",
+      "status": "passed",
+      "seconds": 0.128,
+      "log": "build/mmio_event_priority.log"
+    }
+  ],
+  "search_cases": 120,
+  "speed_values_checked": 65537,
+  "rtl_sha256": {
+    "alu.v": "9831fc04c99a195f37d1ce29c39d20523be804eefbf108140148a8a22c057ab8",
+    "control_unit.v": "4244ab133f4cb6a9ee901c4773551d890ab6804cfcc41b924283d70243e37aed",
+    "cpu_core.v": "ed41b327f293c9b0401fa9dc6f2d30157729758b789efbe8c44bd40927443da2",
+    "memory_top.v": "b1a65717ac0c98f5fdfa923cbeb70ba8863a4c925a635421d4c53119c20f8da8",
+    "program_counter.v": "71cbd53ef10ad30a5834c0b51abc0f5ddad6123de5e90fa659482ecce07435ab",
+    "register_file.v": "d07b6092d21bf356fa64fc9da9abb5beb77bc2fb4a8d832b21adf80ddacebc5a",
+    "soc_top.v": "1fdfb81ef181f7f05be0979ff0bb60452ae98300bc15e6b5ee008a58aad1c03f",
+    "speed_accel.v": "ca3ffdfaaa80900e6498610c4592fe8fd79fec56face645b6de90bff5d82cba0"
+  }
+}

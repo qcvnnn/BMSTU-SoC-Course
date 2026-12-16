@@ -1,0 +1,18 @@
+{
+  "runner": {
+    "score_after_live_input": 1,
+    "game_over": 0,
+    "fault": 0,
+    "roundtrips": 299,
+    "seconds": 4.453
+  },
+  "rgb": {
+    "levels": [
+      4,
+      4,
+      4
+    ],
+    "fault": 0,
+    "seconds": 0.166
+  }
+}

@@ -1,0 +1,13 @@
+build/
+__pycache__/
+*.pyc
+.venv/
+tools/linux/
+reference/
+reference-example/
+release/
+word-qa/
+*.docx
+*.pdf
+*.vvp
+*.asc

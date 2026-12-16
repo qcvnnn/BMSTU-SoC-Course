@@ -1,0 +1,18 @@
+rtl/alu.v:2: warning: timescale for ALU inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/control_unit.v:2: warning: timescale for Control_Unit inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/cpu_core.v:1: warning: timescale for CPU_Core inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/memory_top.v:1: warning: timescale for Memory_Top inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/program_counter.v:1: warning: timescale for Program_Counter inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/register_file.v:1: warning: timescale for Register_File inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/soc_top.v:1: warning: timescale for soc_top inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+rtl/speed_accel.v:1: warning: timescale for Speed_Accel inherited from another file.
+build/illegal_opcode.v:1: ...: The inherited timescale is here.
+WARNING: rtl/memory_top.v:15: $readmemh(firmware/invalid_test.hex): Not enough words in the file for the requested range [0:1023].
+PASS illegal_opcode

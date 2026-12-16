@@ -1,0 +1,18 @@
+name: Verilog verification
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  rtl:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: python3 tests/test_soc.py
+      - run: python3 tools/check_bridge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulation-evidence
+          path: |
+            build/*.log
+            build/*results.json
+            build/*.vcd
