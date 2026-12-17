@@ -1,0 +1,2 @@
+WARNING: rtl/memory_top.v:15: $readmemh(firmware/search_manual.hex): Not enough words in the file for the requested range [0:1023].
+RESULT 7 75 150
