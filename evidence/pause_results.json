@@ -1,0 +1,10 @@
+{
+  "pause_paths": [
+    "button",
+    "Escape"
+  ],
+  "simulator_frozen": true,
+  "animation_frozen": true,
+  "resumes": true,
+  "key_repeat_suppressed": true
+}

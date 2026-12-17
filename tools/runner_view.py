@@ -16,6 +16,7 @@ class RunnerWindow:
             except (AttributeError,OSError):pass
         import tkinter as tk
         self.tk=tk;self.bridge=bridge;self.stop=threading.Event();self.running=threading.Event()
+        self.simulation_lock=threading.Lock()
         self.keys=queue.Queue();self.updates=queue.Queue(maxsize=3)
         self.started=False;self.paused=False;self.over=False;self.held=set();self.value=None
         self.best=0;self.received_at=time.monotonic();self.error='';self.freeze_ms=0
@@ -38,13 +39,14 @@ class RunnerWindow:
             b.pack(side='left',padx=6);return b
         self.jump_button=button('Начать игру',self.primary,True)
         self.restart_button=button('Заново · Enter',self.restart)
-        self.pause_button=button('Пауза · P',self.pause)
-        tk.Label(bottom,text='ПРОБЕЛ — прыжок     ENTER — новая игра     P — пауза',font=('Segoe UI',11),bg=BG,fg=MUTED).pack(pady=(12,5))
+        self.pause_button=button('Пауза · Esc',self.pause)
+        tk.Label(bottom,text='ПРОБЕЛ — прыжок     ENTER — новая игра     ESC — пауза',font=('Segoe UI',11),bg=BG,fg=MUTED).pack(pady=(12,5))
         self.raw_visible=tk.BooleanVar(value=False)
         tk.Checkbutton(bottom,text='Показать настоящий дисплей процессора 1 × 16',variable=self.raw_visible,bg=BG,fg=MUTED,selectcolor=BG,activebackground=BG,activeforeground=INK,command=self.toggle_raw,font=('Segoe UI',10),takefocus=False).pack(pady=(2,2))
         self.raw=tk.Label(bottom,text='',font=('Consolas',14),bg='#1d3046',fg=GREEN,padx=12,pady=5)
         self.footer=tk.Label(bottom,text='Графика показывает состояние работающей Verilog-модели H32',font=('Segoe UI',9),bg=BG,fg='#6f879f');self.footer.pack(pady=(4,12))
         self.win.bind('<KeyPress>',self.key_down);self.win.bind('<KeyRelease>',self.key_up)
+        self.win.bind('<FocusOut>',lambda event:self.win.after_idle(self.release_unfocused_keys))
         self.canvas.bind('<Button-1>',lambda e:self.canvas.focus_set())
         self.win.protocol('WM_DELETE_WINDOW',self.close)
         threading.Thread(target=self.worker,daemon=True).start()
@@ -64,24 +66,43 @@ class RunnerWindow:
 
     def restart(self):
         self.keys.put(16);self.started=True;self.paused=False;self.over=False;self.running.set()
-        self.jump_button.configure(text='Прыжок · Пробел');self.pause_button.configure(text='Пауза · P');self.canvas.focus_set()
+        self.jump_button.configure(text='Прыжок · Пробел');self.pause_button.configure(text='Пауза · Esc');self.canvas.focus_set()
+
+    def release_unfocused_keys(self):
+        focused=self.win.focus_displayof()
+        if focused is None or focused.winfo_toplevel()!=self.win:self.held.clear()
 
     def pause(self):
-        if not self.started or self.over:return
-        self.paused=not self.paused
-        if self.paused:self.running.clear()
-        else:self.running.set()
-        self.pause_button.configure(text='Продолжить · P' if self.paused else 'Пауза · P')
+        if not self.started or self.over or self.value is None:return
+        if not self.paused:
+            self.running.clear()
+            # Finish the single in-flight simulator request, then freeze its latest state.
+            with self.simulation_lock:pass
+            self.consume_updates()
+            self.paused=True
+        else:
+            self.paused=False;self.received_at=time.monotonic();self.running.set()
+        self.pause_button.configure(text='Продолжить · Esc' if self.paused else 'Пауза · Esc')
+        self.canvas.focus_set()
+
+    @staticmethod
+    def key_action(event):
+        key=event.keysym.lower()
+        if key=='space':return 'jump'
+        if key=='return':return 'restart'
+        if key=='escape':return 'pause'
+        return None
 
     def key_down(self,event):
-        key=event.keysym.lower()
+        key=self.key_action(event)
+        if key is None:return
         if key in self.held:return 'break'
         self.held.add(key)
-        if key=='space':self.primary();return 'break'
-        if key=='return':self.restart();return 'break'
-        if key=='p':self.pause();return 'break'
+        if key=='jump':self.primary();return 'break'
+        if key=='restart':self.restart();return 'break'
+        if key=='pause':self.pause();return 'break'
 
-    def key_up(self,event):self.held.discard(event.keysym.lower())
+    def key_up(self,event):self.held.discard(self.key_action(event))
 
     def worker(self):
         try:
@@ -91,11 +112,13 @@ class RunnerWindow:
             deadline=time.monotonic()
             while not self.stop.is_set():
                 if not self.running.wait(.02):deadline=time.monotonic();continue
-                mask=0
-                while not self.keys.empty():mask|=self.keys.get_nowait()
-                values=self.bridge.step(1000,mask)
-                if self.updates.full():self.updates.get_nowait()
-                self.updates.put(values)
+                with self.simulation_lock:
+                    if not self.running.is_set() or self.stop.is_set():continue
+                    mask=0
+                    while not self.keys.empty():mask|=self.keys.get_nowait()
+                    values=self.bridge.step(1000,mask)
+                    if self.updates.full():self.updates.get_nowait()
+                    self.updates.put(values)
                 deadline+=.01
                 delay=deadline-time.monotonic()
                 if delay>0:self.stop.wait(delay)
@@ -104,19 +127,23 @@ class RunnerWindow:
             if not self.stop.is_set():self.updates.put(str(e))
         finally:self.bridge.close()
 
-    def refresh(self):
+    def consume_updates(self):
         while not self.updates.empty():
             value=self.updates.get_nowait()
             if isinstance(value,str):self.error=value;self.running.clear();continue
             self.value=value;self.received_at=time.monotonic()
             if bool(value[3]) and not self.over:self.freeze_ms=value[0]
             self.over=bool(value[3]);self.best=max(self.best,value[2])
+
+    def refresh(self):
+        self.consume_updates()
         self.draw()
         if not self.stop.is_set():self.win.after(16,self.refresh)
 
     def draw(self):
         c=self.canvas;c.delete('all');w=max(900,c.winfo_width());h=max(280,c.winfo_height());ground=h-64
         v=self.value
+        self.pause_button.configure(state='normal' if v and self.started and not self.over else 'disabled')
         tm=v[0] if v else 0
         if self.started and not self.paused and not self.over and not self.error:
             tm+=min(25,(time.monotonic()-self.received_at)*1000)
@@ -156,7 +183,7 @@ class RunnerWindow:
             self.overlay('Игра окончена',f'Счёт: {score}. ENTER — попробовать ещё раз')
             self.status.configure(text='Столкновение с кактусом',fg=ORANGE);self.jump_button.configure(text='Новая игра · Enter')
         elif self.paused:
-            self.overlay('Пауза','Нажми P или «Продолжить»');self.status.configure(text='Игра приостановлена',fg=MUTED)
+            self.overlay('Пауза','Нажми Esc, чтобы продолжить');self.status.configure(text='Игра приостановлена',fg=MUTED)
         else:
             self.jump_button.configure(text='Прыжок · Пробел')
             self.status.configure(text='Прыжок!' if remaining else 'Прыгай сейчас!' if 2<=obstacle<=4 else 'Беги! Следи за кактусом справа.',fg=GREEN if remaining else INK)
