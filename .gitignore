@@ -11,3 +11,6 @@ word-qa/
 *.pdf
 *.vvp
 *.asc
+
+!materials/*.pdf
+!materials/*.docx
