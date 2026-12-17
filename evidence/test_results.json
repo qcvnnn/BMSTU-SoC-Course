@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:42:47+0300",
+  "generated_at": "2026-12-17T14:28:59+0300",
   "tests": [
     {
       "test": "assembler_reference_and_7_diagnostics",
@@ -8,67 +8,67 @@
     {
       "test": "search_120_cases",
       "status": "passed",
-      "seconds": 1.285,
+      "seconds": 1.675,
       "log": "build/search_120_cases.log"
     },
     {
       "test": "search_binary_input",
       "status": "passed",
-      "seconds": 0.161,
+      "seconds": 0.118,
       "log": "build/search_binary_input.log"
     },
     {
       "test": "isa_and_reset",
       "status": "passed",
-      "seconds": 0.117,
+      "seconds": 0.098,
       "log": "build/isa_and_reset.log"
     },
     {
       "test": "illegal_opcode",
       "status": "passed",
-      "seconds": 0.16,
+      "seconds": 0.089,
       "log": "build/illegal_opcode.log"
     },
     {
       "test": "speed_exhaustive",
       "status": "passed",
-      "seconds": 0.563,
+      "seconds": 0.198,
       "log": "build/speed_exhaustive.log"
     },
     {
       "test": "speed_sw",
       "status": "passed",
-      "seconds": 0.138,
+      "seconds": 0.163,
       "log": "build/speed_sw.log"
     },
     {
       "test": "speed_hw",
       "status": "passed",
-      "seconds": 0.101,
+      "seconds": 0.118,
       "log": "build/speed_hw.log"
     },
     {
       "test": "rgb_pwm",
       "status": "passed",
-      "seconds": 0.112,
+      "seconds": 0.243,
       "log": "build/rgb_pwm.log"
     },
     {
       "test": "runner_collision_restart",
       "status": "passed",
-      "seconds": 3.921,
+      "seconds": 6.321,
       "log": "build/runner_collision_restart.log"
     },
     {
       "test": "runner_jump_score",
       "status": "passed",
-      "seconds": 4.563,
+      "seconds": 7.774,
       "log": "build/runner_jump_score.log"
     },
     {
       "test": "mmio_event_priority",
       "status": "passed",
-      "seconds": 0.128,
+      "seconds": 0.096,
       "log": "build/mmio_event_priority.log"
     }
   ],

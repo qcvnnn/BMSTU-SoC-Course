@@ -1,0 +1,8 @@
+{
+  "start_gate": true,
+  "keyboard_jump": true,
+  "score": 1,
+  "pause_stops_simulation": true,
+  "game_over": true,
+  "restart": true
+}

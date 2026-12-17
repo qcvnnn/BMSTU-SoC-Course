@@ -7,7 +7,7 @@ for firmware in ['runner','rgb']:
     bridge=Bridge(firmware);t=time.monotonic()
     try:
         value=bridge.step(2000,0)
-        assert value[8]==0 and len(value)==26
+        assert value[8]==0 and len(value)>=26
         if firmware=='rgb':
             value=bridge.step(2000,14)
             assert value[4:7]==[4,4,4],value

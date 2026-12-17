@@ -19,13 +19,18 @@ AND R6, R5, R6
 BEQ R6, R0, timer
 BNE R2, R0, timer
 LI R2, 4
+JMP render
 timer:
 LOAD R5, R7, 32
 SUB R6, R5, R4
 SPEED_ACCEL R5, R3
+STORE R5, R0, 204
 BLTU R6, R5, poll
 LOAD R4, R7, 32
 ADDI R1, R1, -1
+BEQ R2, R0, collision_check
+ADDI R2, R2, -1
+collision_check:
 LI R5, 1
 BNE R1, R5, no_collision
 BEQ R2, R0, lost
@@ -37,9 +42,10 @@ BEQ R3, R5, jump_decay
 ADDI R3, R3, 1
 STORE R3, R0, 200
 jump_decay:
-BEQ R2, R0, render
-ADDI R2, R2, -1
 render:
+STORE R2, R0, 202
+STORE R1, R0, 203
+STORE R4, R0, 205
 LI R5, 0
 LI R6, 32
 clear:

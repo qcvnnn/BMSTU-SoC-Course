@@ -155,6 +155,8 @@ $display("COLLISION and RESTART verified");''',firmware='runner',limit=400000)
     run('runner_jump_score','''restart;
 while(dut.cpu.rf.regs[1]!=2) tick;
 buttons=1;tick;buttons=0;
+repeat(500) tick;
+if(dut.mem.ram[202]!=4 || dut.mem.display[1]!=94) $fatal(1,"jump must render immediately: remaining=%d symbol=%d",dut.mem.ram[202],dut.mem.display[1]);
 while(score==0 && !over) tick;
 if(over || score!=1) $fatal(1,"jump failed");
 $display("JUMP avoided collision, SCORE=1");''',firmware='runner',limit=400000)

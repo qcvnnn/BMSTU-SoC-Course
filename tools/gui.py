@@ -3,6 +3,16 @@ import argparse, queue, subprocess, sys, threading, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
+def ensure_image(firmware):
+    image=ROOT/f'build/{firmware}_bridge.vvp'
+    sources=list((ROOT/'rtl').glob('*.v'))+[ROOT/'sim/bridge_tb.v',ROOT/f'firmware/{firmware}.asm',ROOT/'tools/assembler.py']
+    if image.exists() and image.stat().st_mtime>=max(p.stat().st_mtime for p in sources):return
+    from assembler import assemble,write_hex
+    from run_tests import command
+    image.parent.mkdir(exist_ok=True)
+    write_hex(assemble((ROOT/f'firmware/{firmware}.asm').read_text()),ROOT/f'firmware/{firmware}.hex')
+    command(['iverilog','-g2012','-s','bridge_tb',f'-DFW="firmware/{firmware}.hex"','-o',f'build/{firmware}_bridge.vvp','sim/bridge_tb.v']+[p.relative_to(ROOT).as_posix() for p in (ROOT/'rtl').glob('*.v')])
+
 def simulator(firmware):
     if sys.platform=='win32':
         wsl_root='/mnt/'+ROOT.drive[0].lower()+ROOT.as_posix()[2:]
@@ -13,6 +23,7 @@ def simulator(firmware):
 
 class Bridge:
     def __init__(self, firmware):
+        ensure_image(firmware)
         self.proc=subprocess.Popen(simulator(firmware),cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
     def step(self, cycles=1000, buttons=0):
         self.proc.stdin.write(f'{cycles} {buttons}\n');self.proc.stdin.flush()
@@ -28,6 +39,10 @@ def main():
     import tkinter as tk
     p=argparse.ArgumentParser();p.add_argument('--firmware',choices=['runner','rgb'],default='runner');args=p.parse_args()
     bridge=Bridge(args.firmware)
+    if args.firmware=='runner':
+        from runner_view import run
+        run(bridge)
+        return
     win=tk.Tk();win.title('H32 SoC — '+args.firmware.upper());win.geometry('1040x450');win.configure(bg='#101b2c')
     tk.Label(win,text='32-битная Harvard SoC',font=('Segoe UI',22,'bold'),bg='#101b2c',fg='white').pack(pady=18)
     tk.Label(win,text='Прошивка выполняется в Verilog-модели CPU',font=('Segoe UI',12),bg='#101b2c',fg='#9db6d2').pack()

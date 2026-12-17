@@ -16,12 +16,17 @@ integer fd,rc,steps,mask,i,j;
 integer capture_index;
 reg [31:0] published_seq=0;
 reg [31:0] published_frame[0:15];
+reg [31:0] published_jump=0,published_obstacle=15,published_delay=200,published_step_ms=0;
 always @(negedge clk) begin
   if(reset) begin
     published_seq=0;
     for(capture_index=0;capture_index<16;capture_index=capture_index+1) published_frame[capture_index]=32;
   end else if(frame_seq!=published_seq) begin
     published_seq=frame_seq;
+    published_jump=dut.mem.ram[202];
+    published_obstacle=dut.mem.ram[203];
+    published_delay=dut.mem.ram[204];
+    published_step_ms=dut.mem.ram[205];
     for(capture_index=0;capture_index<16;capture_index=capture_index+1)
       published_frame[capture_index]=dut.mem.display[capture_index];
   end
@@ -40,6 +45,7 @@ initial begin
     buttons=0;
     $write("STATE %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",timer_ms,pc,score,game_over,level_r,level_g,level_b,halted,fault,retired);
     for(j=0;j<16;j=j+1) $write(" %0d",published_frame[j]);
+    $write(" %0d %0d %0d %0d",published_jump,published_obstacle,published_delay,published_step_ms);
     $write("\n");$fflush();
   end
 end

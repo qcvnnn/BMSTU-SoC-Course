@@ -4,7 +4,7 @@
     "game_over": 0,
     "fault": 0,
     "roundtrips": 299,
-    "seconds": 4.453
+    "seconds": 7.066
   },
   "rgb": {
     "levels": [
@@ -13,6 +13,6 @@
       4
     ],
     "fault": 0,
-    "seconds": 0.166
+    "seconds": 0.216
   }
 }
